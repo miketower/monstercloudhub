@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import monsterIcon from "@/app/icon.svg";
 
 const solutions = [
   { label: "ERP", href: "/#erp" },
@@ -50,12 +49,15 @@ export function Navbar() {
       <nav aria-label="Navegación principal" onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
       }} className="relative mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" onClick={closeMenus} className={`inline-flex shrink-0 items-center gap-3 rounded-md font-bold tracking-tight ${focus}`}>
-          <Image src={monsterIcon} alt="" width={36} height={36} className="size-9 shrink-0" />
-          <span className="leading-tight">
-            <span className="block text-[#00b6d5]">Monster</span>
-            <span className="text-muted">Cloud <span className="text-[#00b6d5]">Hub</span></span>
-          </span>
+        <Link href="/" onClick={closeMenus} className={`inline-flex shrink-0 rounded-md ${focus}`}>
+          <Image
+            src="/logo_mch_com.png"
+            alt="Monster Cloud Hub"
+            width={2083}
+            height={934}
+            sizes="(min-width: 640px) 144px, 120px"
+            className="h-auto w-[120px] sm:w-36"
+          />
         </Link>
 
         <button

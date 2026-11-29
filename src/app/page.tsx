@@ -1,36 +1,7 @@
 import { HeroSection } from "@/components/home/HeroSection";
+import { ServicesSection } from "@/components/home/ServicesSection";
 
 const sections = [
-  {
-    id: "servicios",
-    title: "Servicios",
-    text: "Desarrollamos ERP, CRM, aplicaciones móviles, portales corporativos e integraciones. También damos soporte y modernizamos sistemas existentes.",
-  },
-  {
-    id: "erp",
-    title: "ERP a medida",
-    text: "Integramos compras, inventario y finanzas en un ERP propio.",
-  },
-  {
-    id: "crm",
-    title: "CRM y automatización",
-    text: "Diseñamos el CRM y sus automatizaciones alrededor de tu proceso comercial.",
-  },
-  {
-    id: "apps-moviles",
-    title: "Apps móviles",
-    text: "Desarrollamos aplicaciones iOS y Android para clientes y equipos que trabajan en campo.",
-  },
-  {
-    id: "software-a-medida",
-    title: "Software a medida",
-    text: "Construimos plataformas SaaS, portales corporativos e integraciones vía API.",
-  },
-  {
-    id: "mantenimiento",
-    title: "Mantenimiento y soporte",
-    text: "Damos soporte continuo, modernizamos sistemas legacy y optimizamos la infraestructura cloud.",
-  },
   {
     id: "stack",
     title: "Stack tecnológico",
@@ -57,6 +28,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <ServicesSection />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {sections.map(({ id, title, text }) => (
           <section key={id} id={id} aria-labelledby={`${id}-titulo`} className="border-t border-line py-10">
