@@ -31,7 +31,8 @@ export function CrmPreview() {
             <span aria-hidden="true" className={`mt-1.5 size-2 rounded-full ${color}`} />
             <div>
               <p className="font-bold text-slate-900">{stage}</p>
-              <p className="text-slate-600">{customer} · {task}</p>
+              <p className="font-medium text-slate-700">{customer}</p>
+              <p className="text-slate-600">{task}</p>
             </div>
           </li>
         ))}
@@ -46,7 +47,7 @@ export function MobilePreview() {
       <div className="bg-linear-to-br from-teal-100 to-sky-100 p-3">
         <div className="mx-auto max-w-64 rounded-[1.65rem] border-4 border-slate-800 bg-white p-3 shadow-md">
           <div aria-hidden="true" className="mx-auto h-1.5 w-12 rounded-full bg-slate-800" />
-          <p className="mt-3 font-bold text-slate-900">Mi ruta de hoy</p>
+          <p className="mt-3 text-sm font-bold text-slate-900">Mi ruta de hoy</p>
           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-600">
             <WifiOff size={14} aria-hidden="true" /> Sin conexión
           </p>
@@ -71,7 +72,7 @@ export function PortalPreview() {
         <p className="flex items-center gap-2 rounded-lg bg-[#153147] px-3 py-2 text-xs font-semibold text-white">
           <Users size={16} aria-hidden="true" /> Mi cuenta
         </p>
-        <div className="grid gap-2 min-[360px]:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+        <div className="grid gap-2 grid-cols-1">
           <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs">
             <FileText size={18} className="text-sky-700" aria-hidden="true" />
             <p className="mt-1 font-bold">Pedido #284</p>
