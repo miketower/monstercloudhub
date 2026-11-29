@@ -1,5 +1,6 @@
 import { ArrowRight, Cpu, Database, ShieldCheck, Smartphone, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { CrmPreview, MobilePreview, PortalPreview, PreviewWindow, SupportPreview } from "./ServicePreviews";
 
 type Service = {
   id: string;
@@ -18,9 +19,10 @@ const erp = {
   icon: Database,
 } satisfies Service;
 
-const services: readonly (Service & { layout: string })[] = [
+const services: readonly (Service & { layout: string; preview: () => React.JSX.Element })[] = [
   {
     id: "crm",
+    preview: CrmPreview,
     layout: "lg:col-span-2",
     title: "Seguimiento de clientes y ventas (CRM)",
     description:
@@ -30,6 +32,7 @@ const services: readonly (Service & { layout: string })[] = [
   },
   {
     id: "apps-moviles",
+    preview: MobilePreview,
     layout: "lg:col-span-3",
     title: "Aplicaciones para iPhone y Android",
     description:
@@ -39,6 +42,7 @@ const services: readonly (Service & { layout: string })[] = [
   },
   {
     id: "software-a-medida",
+    preview: PortalPreview,
     layout: "md:col-span-2 lg:col-span-3",
     title: "Portales y sistemas web a medida",
     description:
@@ -48,7 +52,8 @@ const services: readonly (Service & { layout: string })[] = [
   },
   {
     id: "mantenimiento",
-    layout: "md:col-span-full",
+    preview: SupportPreview,
+    layout: "md:col-span-full lg:grid-cols-2",
     title: "Soporte y actualización de tus sistemas",
     description:
       "Corregimos fallas, mejoramos el rendimiento, revisamos la seguridad y actualizamos sistemas antiguos con tiempos de atención acordados.",
@@ -99,37 +104,34 @@ function ServiceContent({ service }: { service: Service }) {
 
 function ErpPreview() {
   return (
-    <div className="min-w-0 self-center rounded-xl border border-line bg-canvas/70">
-      <table className="w-full text-left text-xs sm:text-sm">
-        <caption className="caption-top border-b border-line px-3 py-4 text-left sm:px-4">
-          <span className="block font-semibold text-ink">Operación centralizada</span>
-          <span className="mt-1 block text-xs text-muted">Datos de demostración</span>
-        </caption>
-        <thead className="text-xs text-muted">
+    <PreviewWindow title="Operación centralizada">
+      <table className="w-full text-left text-xs">
+        <caption className="sr-only">Registros y estado de las áreas de operación</caption>
+        <thead className="text-slate-600">
           <tr>
             <th scope="col" className="px-3 py-3 sm:px-4">Área</th>
             <th scope="col" className="py-3 pr-3 text-right">Registros</th>
             <th scope="col" className="py-3 pr-3 sm:pr-4">Estado</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-line border-t border-line">
+        <tbody className="divide-y divide-slate-200 border-t border-slate-200">
           {operations.map(({ area, total, status, detail }) => (
             <tr key={area}>
               <th scope="row" className="px-3 py-3 align-top font-medium sm:px-4">{area}</th>
-              <td className="py-3 pr-3 text-right align-top font-mono text-muted">{total}</td>
+              <td className="py-3 pr-3 text-right align-top font-mono text-slate-600">{total}</td>
               <td className="py-3 pr-3 align-top sm:pr-4">
                 <details>
-                  <summary className={`w-fit cursor-pointer rounded-sm text-signal ${focusClass}`}>
+                  <summary className={`w-fit cursor-pointer rounded-sm text-teal-800 ${focusClass}`}>
                     {status}<span className="sr-only"> de {area}</span>
                   </summary>
-                  <p className="mt-2 max-w-44 text-xs leading-relaxed text-muted">{detail}</p>
+                  <p className="mt-2 max-w-44 text-xs leading-relaxed text-slate-600">{detail}</p>
                 </details>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-    </div>
+    </PreviewWindow>
   );
 }
 
@@ -147,18 +149,19 @@ export function ServicesSection() {
       </header>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
-        <article id={erp.id} aria-labelledby="erp-titulo" className={`${cardClass} grid gap-7 md:col-span-2 lg:col-span-4 lg:grid-cols-2 lg:gap-10`}>
+        <article id={erp.id} aria-labelledby="erp-titulo" className={`${cardClass} grid gap-7 md:col-span-2 lg:col-span-4 xl:grid-cols-2 lg:gap-10`}>
           <ServiceContent service={erp} />
           <ErpPreview />
         </article>
-        {services.map((service) => (
+        {services.map(({ preview: Preview, ...service }) => (
           <article
             key={service.id}
             id={service.id}
             aria-labelledby={`${service.id}-titulo`}
-            className={`${cardClass} ${service.layout}`}
+            className={`${cardClass} grid gap-5 ${service.layout}`}
           >
             <ServiceContent service={service} />
+            <Preview />
           </article>
         ))}
       </div>
