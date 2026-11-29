@@ -11,3 +11,25 @@
     scroll-behavior: smooth;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro {
+    animation: hero-intro 550ms ease-out both;
+  }
+
+  .hero-demo {
+    animation-delay: 110ms;
+  }
+}
+
+@keyframes hero-intro {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
