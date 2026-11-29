@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { OperationsDemo } from "@/components/home/OperationsDemo";
@@ -33,12 +34,7 @@ export default function HomePage() {
       <ServicesSection />
       <TechStackSection />
       <ProcessSection />
-      <section id="casos" aria-labelledby="casos-titulo" className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
-        <div className="border-t border-line pt-10">
-          <h2 id="casos-titulo" className="text-2xl font-semibold">Casos de Éxito</h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted">Próximamente compartiremos proyectos y sus resultados.</p>
-        </div>
-      </section>
+      <CaseStudiesSection />
       <ContactSection />
     </>
   );

@@ -55,7 +55,7 @@ const services: readonly Service[] = [
   },
   {
     id: "apps-moviles",
-    benefit: "Registra entregas aunque no tengas señal",
+    benefit: "Registra entregas desde el celular",
     before: {
       title: "Entregas anotadas a mano",
       items: ["Ruta del martes · Lista en papel", "Entrega #1042 · Foto en el celular", "Comprobante · Pendiente de subir"],
@@ -65,7 +65,7 @@ const services: readonly Service[] = [
     title: "Aplicaciones para iPhone y Android",
     description:
       "Creamos apps para tus clientes o para que tu equipo registre entregas, revisiones e inventario desde el celular.",
-    features: ["iPhone y Android", "Funciona sin conexión", "Datos actualizados"],
+    features: ["iPhone y Android", "Confirmación de entregas", "Datos actualizados"],
     icon: Smartphone,
   },
   {

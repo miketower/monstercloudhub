@@ -1,4 +1,4 @@
-import { Activity, CircleCheck, CreditCard, FileText, PackageCheck, Users, WifiOff } from "lucide-react";
+import { Activity, CircleCheck, CreditCard, FileText, PackageCheck, Users } from "lucide-react";
 import type { ReactNode } from "react";
 
 export function PreviewWindow({ title, children }: { title: string; children: ReactNode }) {
@@ -48,17 +48,14 @@ export function MobilePreview() {
         <div className="mx-auto max-w-64 rounded-[1.65rem] border-4 border-slate-800 bg-white p-3 shadow-md">
           <div aria-hidden="true" className="mx-auto h-1.5 w-12 rounded-full bg-slate-800" />
           <p className="mt-3 text-sm font-bold text-slate-900">Mi ruta de hoy</p>
-          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-600">
-            <WifiOff size={14} aria-hidden="true" /> Sin conexión
-          </p>
           <div className="mt-3 flex items-start gap-2 rounded-lg border border-teal-200 bg-teal-50 p-2 text-xs text-teal-900">
             <PackageCheck size={18} aria-hidden="true" className="shrink-0" />
             <div>
               <p className="font-bold">Entrega #1042</p>
-              <p>Guardada en el celular</p>
+              <p>Entrega confirmada</p>
             </div>
           </div>
-          <p className="mt-2 text-xs text-slate-600">Se enviará al recuperar la conexión.</p>
+          <p className="mt-2 text-xs text-slate-600">Tu equipo ya puede consultar la entrega.</p>
         </div>
       </div>
     </PreviewWindow>
