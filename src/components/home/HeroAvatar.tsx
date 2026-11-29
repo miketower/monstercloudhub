@@ -10,7 +10,7 @@ const accents = [
 
 export function HeroAvatar() {
   return (
-    <figure className="hero-intro hero-demo relative isolate mx-auto w-full max-w-[440px] px-6 py-4 sm:px-9">
+    <figure className="hero-intro hero-demo avatar-motion relative isolate mx-auto w-full max-w-[440px] px-6 py-4 sm:px-9">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-[40%] bg-linear-to-tr from-cyan-500/30 to-violet-500/35 blur-3xl" />
       <div className="aspect-square overflow-hidden rounded-[2rem] border border-signal/30 bg-panel shadow-[0_24px_90px_-36px_#67e8f980]">
         <Image
@@ -28,6 +28,12 @@ export function HeroAvatar() {
           <Icon size={24} strokeWidth={2.25} />
         </span>
       ))}
+      <figcaption className="mt-3 text-center motion-reduce:hidden">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-xs text-muted">
+          <input type="checkbox" className="motion-pause size-3.5 accent-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal" />
+          Pausar animación
+        </label>
+      </figcaption>
     </figure>
   );
 }

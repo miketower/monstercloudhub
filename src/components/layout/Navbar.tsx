@@ -13,8 +13,8 @@ const solutions = [
 ];
 
 const links = [
-  { label: "Metodología", href: "/#proceso" },
-  { label: "Stack", href: "/#stack" },
+  { label: "Cómo trabajamos", href: "/#proceso" },
+  { label: "Tecnología", href: "/#stack" },
   { label: "Mantenimiento & Soporte", href: "/#mantenimiento" },
 ];
 
@@ -95,7 +95,7 @@ export function Navbar() {
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/#casos" onClick={closeMenus} className={navLink}>Casos de éxito</Link>
             <Link href="/#diagnostico" onClick={closeMenus} className={`inline-flex items-center gap-2 rounded-lg bg-linear-to-r from-signal to-electric px-4 py-2.5 text-sm font-bold text-canvas shadow-glow hover:from-white hover:to-signal ${focus}`}>
-              Agendar Diagnóstico
+              Hablemos de tu proyecto
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>

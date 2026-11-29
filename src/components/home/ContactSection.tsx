@@ -50,10 +50,10 @@ export function ContactSection() {
         <header className="mb-8 max-w-3xl">
           <p className="text-sm font-semibold text-signal">Iniciemos la Conversación</p>
           <h2 id="diagnostico-titulo" className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-5xl">
-            Platícanos tu desafío operativo o tu próximo proyecto de software
+            Cuéntanos qué quieres mejorar o construir
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted sm:text-lg">
-            Analizamos tus requerimientos y te entregamos un diagnóstico inicial con propuesta de arquitectura y estimación de tiempos.
+            Revisamos tu idea y te proponemos cómo resolverla, por dónde empezar y cuánto tiempo podría tomar.
           </p>
         </header>
 
@@ -95,13 +95,13 @@ export function ContactSection() {
                 </div>
               </fieldset>
               <label className="text-sm font-medium sm:col-span-2">
-                Detalle del reto o alcance estimado
+                ¿Qué necesitas que el sistema haga?
                 <textarea name="details" rows={5} required minLength={20} maxLength={3000} className={control} />
               </label>
               <div className="sm:col-span-2">
                 <p className="mb-4 text-sm text-muted">Consulta el <a href="/legal/privacidad" className={link}>Aviso de Privacidad</a> antes de enviar.</p>
                 <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-3 text-sm font-bold text-canvas hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal disabled:opacity-60">
-                  {status.kind === "pending" ? "Enviando solicitud…" : "Solicitar Diagnóstico Técnico"}
+                  {status.kind === "pending" ? "Enviando solicitud…" : "Solicitar una revisión de mi proyecto"}
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </button>
               </div>
@@ -112,7 +112,7 @@ export function ContactSection() {
           </form>
 
           <aside className="rounded-2xl border border-slate-800 bg-panel p-5 sm:p-7">
-            <h3 className="text-xl font-semibold">Acceso Directo con Ingeniería</h3>
+            <h3 className="text-xl font-semibold">Habla con nuestro equipo</h3>
             <ul className="mt-5 space-y-4 text-sm">
               <li className="flex items-center gap-3"><MessageCircle size={18} aria-hidden="true" className="shrink-0 text-signal" /><a href={whatsappUrl} className={link}>WhatsApp +52 811 060 1127</a></li>
               <li className="flex items-center gap-3"><Mail size={18} aria-hidden="true" className="shrink-0 text-signal" /><a href={`mailto:${contactEmail}`} className={`break-all ${link}`}>{contactEmail}</a></li>

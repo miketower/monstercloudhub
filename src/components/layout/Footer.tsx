@@ -17,10 +17,10 @@ const groups = [
   {
     title: "Ingeniería",
     links: [
-      ["Metodología Ágil", "/#proceso"],
-      ["Stack Tecnológico", "/#stack"],
-      ["Arquitectura Cloud", "/#arquitectura-cloud"],
-      ["Seguridad & SLAs", "/#seguridad-slas"],
+      ["Cómo trabajamos", "/#proceso"],
+      ["Tecnología que usamos", "/#stack"],
+      ["Datos y servicios en la nube", "/#arquitectura-cloud"],
+      ["Pruebas y seguridad", "/#seguridad-slas"],
     ],
   },
   {
@@ -45,7 +45,7 @@ export function Footer() {
               <Image src="/logo_mch_com.png" alt="Monster Cloud Hub" width={2083} height={934} sizes="144px" className="h-auto w-36" />
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
-              Fábrica de software empresarial y arquitecturas cloud a medida.
+              Creamos sistemas, aplicaciones y plataformas web a la medida de tu empresa.
             </p>
           </div>
           <nav aria-label="Navegación del pie de página" className="grid gap-6 sm:grid-cols-3">
@@ -73,7 +73,7 @@ export function Footer() {
           </nav>
           <p className="inline-flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5">
             <Cloud size={15} aria-hidden="true" className="shrink-0 text-signal" />
-            Infraestructura desplegada bajo estándares cloud de alta disponibilidad.
+            Servicios en la nube preparados para seguir disponibles.
           </p>
         </div>
       </div>

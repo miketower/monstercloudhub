@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, Bot, MessageSquare, Send, X } from "lucide-react";
+import { ArrowUpRight, Bot, MessageCircle, MessageSquare, Send, X } from "lucide-react";
 import Link from "next/link";
 import { answerQuestion, quickPrompts, welcomeReply, type ChatReply } from "@/lib/chat-knowledge";
 import { contactEmail, whatsappUrl } from "@/lib/diagnostic";
@@ -20,6 +20,7 @@ const replyLink = `inline-flex max-w-full items-center gap-1.5 rounded-sm text-x
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
+  const [showInvite, setShowInvite] = useState(true);
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -60,7 +61,7 @@ export function ChatWidget() {
         onKeyDown={(event) => {
           if (event.key === "Escape") close();
         }}
-        className={`${open ? "flex" : "hidden"} absolute right-0 bottom-16 h-[520px] max-h-[calc(100dvh-5.5rem)] w-[380px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0e0e12]/95 shadow-2xl backdrop-blur-xl`}
+        className={`${open ? "flex" : "hidden"} absolute right-0 bottom-[4.5rem] h-[520px] max-h-[calc(100dvh-6rem)] w-[380px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0e0e12]/95 shadow-2xl backdrop-blur-xl`}
       >
         <header className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-signal/10 text-signal">
@@ -68,7 +69,7 @@ export function ChatWidget() {
           </span>
           <div className="min-w-0 flex-1">
             <h2 id="mch-chat-title" className="text-sm font-bold">MCH Assistant</h2>
-            <p className="text-xs text-muted">Fábrica de software &amp; Cloud</p>
+            <p className="text-xs text-muted">Te ayudamos con tu proyecto</p>
             <p className="mt-1 flex items-center gap-1.5 text-xs text-emerald-300">
               <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
               En línea
@@ -136,18 +137,44 @@ export function ChatWidget() {
         </div>
       </section>
 
-      <button
-        ref={trigger}
-        type="button"
-        aria-label={open ? "Cerrar asistente" : "Abrir asistente"}
-        aria-controls="mch-chat"
-        aria-expanded={open}
-        onClick={() => open ? close() : setOpen(true)}
-        className={`relative grid size-12 place-items-center rounded-full bg-linear-to-br from-signal to-electric text-canvas shadow-glow hover:from-white ${focus}`}
-      >
-        {!open && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-signal/35 motion-safe:animate-[ping_1.3s_ease-out_2]" />}
-        {open ? <X size={22} aria-hidden="true" /> : <MessageSquare size={22} aria-hidden="true" />}
-      </button>
+      <div className="flex items-center justify-end gap-3">
+        <a
+          href={whatsappUrl}
+          aria-label="Escribir por WhatsApp al +52 811 060 1127"
+          className={`relative grid size-14 place-items-center rounded-full bg-emerald-400 text-emerald-950 shadow-[0_0_24px_-8px_#34d399] hover:bg-emerald-300 ${focus}`}
+        >
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full motion-safe:bg-emerald-400/35 motion-safe:animate-[ping_1.4s_ease-out_3]" />
+          <MessageCircle size={25} aria-hidden="true" />
+        </a>
+
+        <button
+          ref={trigger}
+          type="button"
+          aria-label={open ? "Cerrar asistente" : "Abrir asistente"}
+          aria-describedby={!open && showInvite ? "mch-chat-invitation" : undefined}
+          aria-controls="mch-chat"
+          aria-expanded={open}
+          onClick={() => {
+            if (open) close();
+            else {
+              setShowInvite(false);
+              setOpen(true);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setShowInvite(false);
+          }}
+          className={`relative grid size-16 place-items-center rounded-full bg-linear-to-br from-signal to-electric text-canvas shadow-glow hover:from-white ${focus}`}
+        >
+          {!open && showInvite && (
+            <span id="mch-chat-invitation" role="tooltip" className="absolute right-0 bottom-[calc(100%+0.75rem)] w-max max-w-[calc(100vw-2rem)] rounded-xl border border-signal/30 bg-panel px-3 py-2 text-left text-sm font-semibold text-ink shadow-lg">
+              ¿Tienes un proyecto? ¡Platiquemos!
+            </span>
+          )}
+          {!open && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full motion-safe:bg-signal/35 motion-safe:animate-[ping_1.25s_ease-out_3]" />}
+          {open ? <X size={27} aria-hidden="true" /> : <MessageSquare size={27} aria-hidden="true" />}
+        </button>
+      </div>
     </div>
   );
 }

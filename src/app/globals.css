@@ -35,11 +35,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .avatar-motion:has(.motion-pause:checked) .float-accent {
+    animation-play-state: paused;
+  }
+
   .float-accent {
     animation-name: float-accent;
     animation-duration: 2.1s;
     animation-timing-function: ease-in-out;
-    animation-iteration-count: 2;
+    animation-iteration-count: infinite;
   }
 }
 

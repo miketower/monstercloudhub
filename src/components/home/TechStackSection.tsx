@@ -2,12 +2,12 @@ import { ArrowUpRight, Braces, Database, PanelsTopLeft, Smartphone } from "lucid
 
 const layers = [
   {
-    title: "Frontend & Interfaces",
+    title: "Pantallas y sitios web",
     icon: PanelsTopLeft,
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vue"],
   },
   {
-    title: "Backend & Microservicios",
+    title: "Lógica del sistema",
     icon: Braces,
     technologies: ["Node.js", "NestJS", "Python (FastAPI/Django)", "Go"],
   },
@@ -17,7 +17,7 @@ const layers = [
     technologies: ["Flutter", "React Native", "iOS (Swift)", "Android (Kotlin)"],
   },
   {
-    title: "Bases de Datos & Cloud",
+    title: "Datos y alojamiento en la nube",
     id: "arquitectura-cloud",
     icon: Database,
     technologies: ["PostgreSQL", "Redis", "MongoDB", "AWS", "Google Cloud", "Docker", "Kubernetes"],
@@ -29,12 +29,12 @@ export function TechStackSection() {
     <section id="stack" aria-labelledby="stack-titulo" className="border-y border-line bg-panel/40">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <header className="mb-8 max-w-3xl sm:mb-10">
-          <p className="text-sm font-semibold text-signal">Arquitectura &amp; Tecnologías</p>
+          <p className="text-sm font-semibold text-signal">Tecnología</p>
           <h2 id="stack-titulo" className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-5xl">
-            Ingeniería moderna sobre estándares probados de la industria
+            Las herramientas que usamos para construir tu sistema
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted sm:text-lg">
-            Seleccionamos la tecnología adecuada para garantizar alta disponibilidad, velocidad y cero deuda técnica innecesaria.
+            Elegimos herramientas probadas para que tu sistema responda rápido, esté disponible y sea fácil de actualizar.
           </p>
         </header>
 
@@ -58,7 +58,7 @@ export function TechStackSection() {
 
         <p className="mt-6 flex items-start gap-2.5 text-sm font-medium text-muted">
           <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-signal" />
-          Arquitecturas preparadas para crecer sin reescribir código.
+          Tu sistema puede crecer sin que tengas que empezar de nuevo.
         </p>
       </div>
     </section>

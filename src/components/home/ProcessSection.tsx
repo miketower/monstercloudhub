@@ -1,29 +1,29 @@
 const steps = [
   {
-    title: "Discovery Técnico & Alcance",
+    title: "Entendemos tu negocio",
     description:
-      "Levantamiento detallado de reglas de negocio, flujos operativos, arquitectura inicial y estimación cerrada.",
+      "Revisamos cómo trabaja tu equipo y acordamos qué debe resolver el sistema, cuánto costará y cuánto tiempo llevará.",
   },
   {
-    title: "Prototipado & Arquitectura UX/UI",
+    title: "Te mostramos cómo se verá",
     description:
-      "Modelado de bases de datos, diagramas de flujo y wireframes interactivos validados antes de escribir la primera línea de código.",
+      "Preparamos una muestra de las pantallas para que puedas probarlas y pedir cambios antes de construir el sistema.",
   },
   {
-    title: "Sprints Ágiles de Desarrollo",
+    title: "Construimos por etapas",
     description:
-      "Ciclos de desarrollo de 1 a 2 semanas con demos funcionales y tableros accesibles en tiempo real.",
+      "Cada una o dos semanas te mostramos avances que puedes probar y te compartimos qué sigue.",
   },
   {
-    title: "QA Riguroso & Auditoría de Seguridad",
+    title: "Probamos que todo funcione",
     id: "seguridad-slas",
     description:
-      "Pruebas unitarias, de integración, de carga y validación de vulnerabilidades previas a la salida.",
+      "Antes de lanzar, comprobamos que el sistema soporte el uso esperado, que sus partes trabajen juntas y que los datos estén protegidos.",
   },
   {
-    title: "Despliegue en Nube & Soporte",
+    title: "Ponemos el sistema en marcha",
     description:
-      "Puesta en producción con pipelines CI/CD automatizados, capacitación a tu equipo y SLA de mantenimiento continuo.",
+      "Configuramos el sistema, enseñamos a tu equipo a usarlo y acordamos cómo atender dudas o fallas después del lanzamiento.",
   },
 ];
 
@@ -31,12 +31,12 @@ export function ProcessSection() {
   return (
     <section id="proceso" aria-labelledby="proceso-titulo" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
       <header className="mb-8 max-w-3xl sm:mb-10">
-        <p className="text-sm font-semibold text-signal">Metodología Ágil</p>
+        <p className="text-sm font-semibold text-signal">Cómo trabajamos</p>
         <h2 id="proceso-titulo" className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-5xl">
-          De la definición del alcance al despliegue en producción
+          Del primer encuentro al lanzamiento
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted sm:text-lg">
-          Un proceso transparente con entregas incrementales cada semana y total visibilidad del avance.
+          Sabrás qué estamos haciendo, qué puedes probar y qué falta para poner tu sistema en marcha.
         </p>
       </header>
 

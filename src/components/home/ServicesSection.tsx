@@ -11,10 +11,10 @@ type Service = {
 
 const erp = {
   id: "erp",
-  title: "ERPs a la Medida & Gestión Operativa",
+  title: "Compras, inventario y finanzas (ERP)",
   description:
-    "Centraliza compras, inventarios, finanzas, facturación y logística en una única plataforma adaptada al flujo exacto de tu negocio.",
-  features: ["Cero pago por usuario", "Multi-sucursal", "Control total de tu base de datos"],
+    "Organiza compras, existencias, facturas y envíos desde un solo sistema, diseñado alrededor de cómo trabaja tu equipo.",
+  features: ["Cero pago por usuario", "Varias sucursales", "Tus datos son tuyos"],
   icon: Database,
 } satisfies Service;
 
@@ -22,37 +22,37 @@ const services: readonly (Service & { layout: string })[] = [
   {
     id: "crm",
     layout: "lg:col-span-2",
-    title: "CRMs Propietarios",
+    title: "Seguimiento de clientes y ventas (CRM)",
     description:
-      "Gestión de prospectos, seguimiento de ventas y automatización de procesos comerciales sin restricciones de campos ni límites de contactos.",
-    features: ["Pipelines a medida", "Integración con WhatsApp y Correo", "Métricas comerciales"],
+      "Lleva un registro de clientes, da seguimiento a oportunidades de venta y automatiza recordatorios sin un límite fijo de contactos.",
+    features: ["Etapas de venta a tu medida", "Integración con WhatsApp y Correo", "Reportes de ventas"],
     icon: Users,
   },
   {
     id: "apps-moviles",
     layout: "lg:col-span-3",
-    title: "Apps Nativas & Multiplataforma",
+    title: "Aplicaciones para iPhone y Android",
     description:
-      "Aplicaciones móviles de alto rendimiento para usuarios finales o para digitalizar la operación de equipos en campo (almacén, logística, supervisión).",
-    features: ["React Native / Flutter", "Modo Offline", "Sincronización en tiempo real"],
+      "Creamos apps para tus clientes o para que tu equipo registre entregas, revisiones e inventario desde el celular.",
+    features: ["iPhone y Android", "Funciona sin conexión", "Datos actualizados"],
     icon: Smartphone,
   },
   {
     id: "software-a-medida",
     layout: "md:col-span-2 lg:col-span-3",
-    title: "Plataformas Web & SaaS a Medida",
+    title: "Portales y sistemas web a medida",
     description:
-      "Portales de clientes y proveedores, pasarelas de pago, paneles administrativos complejos y APIs escalables.",
-    features: ["Arquitectura Microservicios", "APIs REST / GraphQL", "Alta concurrencia"],
+      "Crea un portal para tus clientes o proveedores, recibe pagos en línea y conecta las herramientas que ya usas.",
+    features: ["Pagos en línea", "Conexión con otros sistemas", "Muchos usuarios a la vez"],
     icon: Cpu,
   },
   {
     id: "mantenimiento",
     layout: "md:col-span-full",
-    title: "Mantenimiento Continuo y Modernización de Software Legacy",
+    title: "Soporte y actualización de tus sistemas",
     description:
-      "Soporte correctivo y preventivo, optimización de consultas, auditorías de seguridad y migración de sistemas antiguos a arquitecturas cloud modernas bajo SLAs garantizados.",
-    features: ["Monitoreo 24/7", "DevOps & CI/CD", "Optimización de costos cloud"],
+      "Corregimos fallas, mejoramos el rendimiento, revisamos la seguridad y actualizamos sistemas antiguos con tiempos de atención acordados.",
+    features: ["Vigilancia 24/7", "Actualizaciones automatizadas", "Menores costos de operación"],
     icon: ShieldCheck,
   },
 ];
@@ -89,7 +89,7 @@ function ServiceContent({ service }: { service: Service }) {
           href="/#diagnostico"
           className={`inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-signal hover:text-ink ${focusClass}`}
         >
-          Consultar alcance<span className="sr-only"> de {title}</span>
+          Platicar sobre esta solución<span className="sr-only"> de {title}</span>
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
@@ -137,13 +137,12 @@ export function ServicesSection() {
   return (
     <section id="servicios" aria-labelledby="servicios-titulo" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
       <header className="mb-8 max-w-3xl sm:mb-10">
-        <p className="text-sm font-semibold text-signal">Capacidades de Ingeniería</p>
+        <p className="text-sm font-semibold text-signal">Soluciones a medida</p>
         <h2 id="servicios-titulo" className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-5xl">
-          Sistemas robustos construidos para tu operación real
+          Herramientas para el trabajo de todos los días
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted sm:text-lg">
-          Diseñamos plataformas propietarias que eliminan cuellos de botella operativos,
-          hojas de cálculo dispersas y costos exorbitantes de licencias por usuario.
+          Deja de repartir el trabajo entre hojas de cálculo y sistemas que no se comunican. Creamos herramientas que se adaptan a tu equipo.
         </p>
       </header>
 
