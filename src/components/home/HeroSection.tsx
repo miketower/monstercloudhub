@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUpRight, Cloud, CodeXml, Layers3, Workflow } from "lucide-react";
 import Link from "next/link";
 import { HeroAvatar } from "./HeroAvatar";
-import { OperationsDemo } from "./OperationsDemo";
 
 const trustItems = [
   { label: "El software es tuyo", icon: CodeXml },
@@ -55,10 +54,6 @@ export function HeroSection() {
             </li>
           ))}
         </ul>
-
-        <div className="mx-auto max-w-3xl pt-4 sm:pt-8">
-          <OperationsDemo />
-        </div>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactSection } from "@/components/home/ContactSection";
 import { HeroSection } from "@/components/home/HeroSection";
+import { OperationsDemo } from "@/components/home/OperationsDemo";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { TechStackSection } from "@/components/home/TechStackSection";
@@ -28,6 +29,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <OperationsDemo />
       <ServicesSection />
       <TechStackSection />
       <ProcessSection />
