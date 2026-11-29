@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ChatWidget } from "@/components/chat/ChatWidget";
+import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
@@ -25,6 +27,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         </a>
         <Navbar />
         <main id="contenido" tabIndex={-1}>{children}</main>
+        <Footer />
+        <ChatWidget />
       </body>
     </html>
   );
