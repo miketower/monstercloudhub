@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, Bot, MessageCircle, MessageSquare, Send, X } from "lucide-react";
+import { ArrowUpRight, Bot, MessageSquare, Send, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { answerQuestion, quickPrompts, welcomeReply, type ChatReply } from "@/lib/chat-knowledge";
 import { contactEmail, whatsappUrl } from "@/lib/diagnostic";
@@ -141,10 +142,10 @@ export function ChatWidget() {
         <a
           href={whatsappUrl}
           aria-label="Escribir por WhatsApp al +52 811 060 1127"
-          className={`relative grid size-14 place-items-center rounded-full bg-emerald-400 text-emerald-950 shadow-[0_0_24px_-8px_#34d399] hover:bg-emerald-300 ${focus}`}
+          className={`relative grid size-14 place-items-center rounded-full bg-[#128039] shadow-[0_0_24px_-8px_#25d366] hover:bg-[#0e7131] ${focus}`}
         >
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full motion-safe:bg-emerald-400/35 motion-safe:animate-[ping_1.4s_ease-out_3]" />
-          <MessageCircle size={25} aria-hidden="true" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 contact-pulse rounded-full border-2 border-[#25d366] opacity-0 [animation-delay:1.5s]" />
+          <Image src="/whatsapp.svg" alt="" width={28} height={28} />
         </a>
 
         <button
@@ -171,7 +172,7 @@ export function ChatWidget() {
               ¿Tienes un proyecto? ¡Platiquemos!
             </span>
           )}
-          {!open && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full motion-safe:bg-signal/35 motion-safe:animate-[ping_1.25s_ease-out_3]" />}
+          {!open && <span aria-hidden="true" className="pointer-events-none absolute inset-0 contact-pulse rounded-full border-2 border-signal opacity-0" />}
           {open ? <X size={27} aria-hidden="true" /> : <MessageSquare size={27} aria-hidden="true" />}
         </button>
       </div>

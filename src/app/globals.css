@@ -56,3 +56,28 @@
     transform: translateY(-12px);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-pulse {
+    animation-name: contact-pulse;
+    animation-duration: 3s;
+    animation-timing-function: ease-out;
+    animation-iteration-count: infinite;
+  }
+
+  body:has(.motion-pause:checked) .contact-pulse {
+    animation-name: none;
+  }
+}
+
+@keyframes contact-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+
+  45%, 100% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
