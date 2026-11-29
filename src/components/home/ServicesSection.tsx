@@ -64,7 +64,7 @@ const operations = [
 ];
 
 const cardClass =
-  "rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur-sm transition-[border-color,box-shadow] hover:border-cyan-500/50 hover:shadow-[0_0_30px_-10px_rgba(6,182,212,0.15)] focus-within:border-cyan-500/50 motion-reduce:transition-none sm:p-7";
+  "group rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur-sm transition-[border-color,box-shadow] hover:border-cyan-500/50 hover:shadow-[0_0_30px_-10px_rgba(6,182,212,0.15)] focus-within:border-cyan-500/50 motion-reduce:transition-none sm:p-7";
 const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal";
 
 function ServiceContent({ service }: { service: Service }) {
@@ -72,7 +72,7 @@ function ServiceContent({ service }: { service: Service }) {
 
   return (
     <div className="flex h-full min-w-0 flex-col items-start">
-      <span className="grid size-11 place-items-center rounded-xl border border-signal/20 bg-signal/10 text-signal">
+      <span className="grid size-12 place-items-center rounded-xl border border-signal/30 bg-linear-to-br from-signal/25 to-violet/15 text-signal shadow-glow motion-safe:transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:rotate-3 motion-safe:group-focus-within:-translate-y-1">
         <Icon size={21} aria-hidden="true" />
       </span>
       <h3 id={`${id}-titulo`} className="mt-4 text-xl font-semibold tracking-tight">{title}</h3>

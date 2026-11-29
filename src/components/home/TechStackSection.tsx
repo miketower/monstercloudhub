@@ -41,7 +41,7 @@ export function TechStackSection() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {layers.map(({ title, id, icon: Icon, technologies }) => (
             <div key={title} id={id} className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
-              <span className="grid size-11 place-items-center rounded-xl border border-signal/20 bg-signal/10 text-signal">
+              <span className="grid size-12 place-items-center rounded-xl border border-violet/30 bg-linear-to-br from-violet/25 to-electric/15 text-violet shadow-[0_0_20px_-8px_#a78bfa80]">
                 <Icon size={20} aria-hidden="true" />
               </span>
               <h3 className="mt-4 text-lg font-semibold tracking-tight">{title}</h3>

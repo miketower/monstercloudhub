@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Cloud, CodeXml, Layers3, Workflow } from "lucide-react";
 import Link from "next/link";
+import { HeroAvatar } from "./HeroAvatar";
 import { OperationsDemo } from "./OperationsDemo";
 
 const trustItems = [
@@ -42,20 +43,23 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="hero-intro hero-demo relative min-w-0">
-            <div aria-hidden="true" className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(ellipse_at_center,#4338ca35,transparent_68%)]" />
-            <OperationsDemo />
-          </div>
+          <HeroAvatar />
         </div>
 
         <ul aria-label="Compromisos de ingeniería" className="mt-14 grid gap-4 border-t border-line py-6 text-sm font-medium text-muted md:grid-cols-3 lg:mt-20">
           {trustItems.map(({ label, icon: Icon }) => (
             <li key={label} className="flex items-center gap-2.5">
-              <Icon size={18} aria-hidden="true" className="shrink-0 text-signal" />
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-signal/25 bg-linear-to-br from-signal/20 to-indigo/15 text-signal">
+                <Icon size={18} aria-hidden="true" />
+              </span>
               {label}
             </li>
           ))}
         </ul>
+
+        <div className="mx-auto max-w-3xl pt-4 sm:pt-8">
+          <OperationsDemo />
+        </div>
       </div>
     </section>
   );

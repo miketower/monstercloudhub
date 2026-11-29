@@ -33,3 +33,22 @@
     transform: translateY(0);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-accent {
+    animation-name: float-accent;
+    animation-duration: 2.1s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: 2;
+  }
+}
+
+@keyframes float-accent {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
